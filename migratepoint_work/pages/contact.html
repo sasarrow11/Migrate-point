@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — MigratePoint</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .contact-hero {
+      background: var(--navy-dark);
+      padding: 100px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.18;
+    }
+    .contact-hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .contact-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .contact-hero h1 em { font-style: italic; color: var(--tan); }
+    .contact-hero p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem;
+      max-width: 520px;
+      line-height: 1.72;
+    }
+
+    /* ---- MAIN LAYOUT ---- */
+    .contact-main {
+      padding: 80px 40px 100px;
+      background: var(--gray-light);
+    }
+    .contact-main-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* ---- LEFT INFO ---- */
+    .contact-left h2 {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .contact-left > p {
+      color: var(--gray-text);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .contact-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .contact-info-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--gray-border);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .contact-info-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .contact-info-card h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin-bottom: 6px;
+    }
+    .contact-info-card p {
+      font-size: 0.98rem;
+      color: var(--navy);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .contact-info-card span {
+      font-size: 0.82rem;
+      color: var(--gray-text);
+      font-weight: 400;
+    }
+
+    .contact-office-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 220px;
+    }
+    .contact-office-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .contact-office-img:hover img { transform: scale(1.04); }
+
+    /* ---- RIGHT FORM ---- */
+    .contact-form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-border);
+    }
+    .contact-form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .contact-form-card > p {
+      color: var(--gray-text);
+      font-size: 0.88rem;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--black);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      appearance: none;
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a5a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(26,39,68,0.08);
+    }
+    .form-group textarea { height: 130px; resize: vertical; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #aaa; }
+
+    .form-submit-btn {
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 100px;
+      cursor: pointer;
+      border: none;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      letter-spacing: 0.01em;
+    }
+    .form-submit-btn:hover {
+      background: var(--navy-mid);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(26,39,68,0.28);
+    }
+    .form-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--gray-text);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* ---- TRUST BAR ---- */
+    .trust-bar {
+      padding: 60px 40px;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-border);
+    }
+    .trust-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .trust-num {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .trust-label {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      margin-top: 6px;
+    }
+
+    /* ---- OFFICES ---- */
+    .offices-section {
+      padding: 100px 40px;
+      background: var(--tan-light);
+    }
+    .offices-inner { max-width: 1280px; margin: 0 auto; }
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .office-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--gray-border);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .office-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .office-card-img { height: 200px; overflow: hidden; }
+    .office-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .office-card:hover .office-card-img img { transform: scale(1.05); }
+    .office-card-body { padding: 28px; }
+    .office-city {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .office-detail { font-size: 0.88rem; color: var(--gray-text); margin-bottom: 4px; line-height: 1.55; }
+    .office-detail strong { color: var(--navy); font-weight: 600; }
+
+    /* ---- FAQ ---- */
+    .contact-faq {
+      padding: 100px 40px;
+      background: var(--white);
+    }
+    .contact-faq-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-faq-inner .faq-list { text-align: left; margin-top: 48px; }
+
+    /* ---- SUCCESS STATE ---- */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .form-success-img {
+      width: 80px; height: 80px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .form-success-img img { width: 100%; height: 100%; object-fit: cover; }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .form-success p { color: var(--gray-text); font-size: 0.92rem; line-height: 1.7; }
+
+    /* ---- SUCCESS POPUP MODAL ---- */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .success-overlay.active { display: flex; }
+    .success-modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px 40px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.18);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      position: relative;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .success-tick {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(34,197,94,0.35);
+    }
+    .success-tick svg { width: 36px; height: 36px; stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .success-tick svg path { stroke-dasharray: 50; stroke-dashoffset: 50; animation: drawCheck 0.5s 0.3s ease forwards; }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    .success-modal h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .success-modal p {
+      color: var(--gray-text);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .success-close-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 36px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .success-close-btn:hover { background: #0f2a60; transform: translateY(-1px); }
+
+    @media (max-width: 1024px) {
+      .contact-main-inner { grid-template-columns: 1fr; gap: 48px; }
+      .trust-bar-inner { grid-template-columns: repeat(2,1fr); }
+      .offices-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .contact-hero, .contact-main, .offices-section, .contact-faq, .trust-bar { padding-left: 24px; padding-right: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-card { padding: 28px 20px; }
+      .offices-grid { grid-template-columns: 1fr; }
+      .trust-bar-inner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="contact-hero-inner">
+    <div class="section-eyebrow" style="color:var(--tan)">Contact Us</div>
+    <h1>Let's start your <em>journey</em><br>together</h1>
+    <p>Whether you have a question, need a free consultation, or are ready to get started — our team is here and ready to help.</p>
+  </div>
+</section>
+
+
+
+<!-- CONTACT MAIN -->
+<section class="contact-main" id="contact-form">
+  <div class="contact-main-inner">
+
+    <!-- LEFT -->
+    <div class="contact-left reveal">
+      <h2>We'd love to hear from you</h2>
+      <p>Fill in the form and one of our immigration specialists will get back to you within one business day. All consultations are confidential and obligation-free.</p>
+
+      <div class="contact-info-cards">
+        <div class="contact-info-card">
+          <h4>Email Us</h4>
+          <p>hello@migratepoint.com</p>
+          
+        </div>
+        <div class="contact-info-card">
+          <h4>Call Us</h4>
+          <p>+91 892 123 4567</p>
+          <span>Mon – Fri, 9am – 6pm </span>
+        </div>
+        <div class="contact-info-card">
+          <h4>Location</h4>
+          <p>350 Fifth Avenue, Suite 4100<br>New York, NY 10118</p>
+         
+        </div>
+      </div>
+
+     
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="contact-form-card reveal reveal-delay-1">
+      <h3>Send us a message</h3>
+      <p>Tell us a bit about your situation and we'll match you with the right specialist.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Smith" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]*" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inquiryType">I'm inquiring about *</label>
+          <select id="inquiryType" name="inquiryType" required>
+            <option value="" disabled selected>Select an option</option>
+            <optgroup label="For Individuals & Families">
+              <option>K-1 Fiancé Visa</option>
+              <option>Marriage Green Card</option>
+              <option>Citizenship / Naturalization</option>
+              <option>B-1/B-2 Visitor Visa</option>
+              <option>EB-1A Extraordinary Ability</option>
+              <option>O-1 Visa</option>
+              <option>E-2 Investor Visa</option>
+              <option>H-1B Visa</option>
+            </optgroup>
+            <optgroup label="For Businesses">
+              <option>Corporate Immigration Program</option>
+              <option>Case Management Platform</option>
+              <option>HR System Integration</option>
+              <option>Compliance Management</option>
+              <option>Request a Demo</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option>General Question</option>
+              <option>Careers at MigratePoint</option>
+              <option>Partnership Inquiry</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country of Citizenship</label>
+          <input type="text" id="country" name="country" placeholder="e.g. India, Brazil, Canada…">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Tell us about your situation *</label>
+          <textarea id="message" name="message" placeholder="Briefly describe your immigration needs or questions…" required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit-btn" id="submitBtn">Send Message</button>
+        <p class="form-note">By submitting this form you agree to our <a href="#" style="color:var(--navy);font-weight:600">Privacy Policy</a>. We never share your data with third parties.</p>
+      </form>
+
+      <div class="form-success" id="formSuccess" style="display:none;"></div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- FAQ -->
+<section class="contact-faq">
+  <div class="contact-faq-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">FAQs</div>
+      <h2 class="section-title">Common questions</h2>
+    
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">How quickly will someone get back to me? <span class="faq-chevron">+</span></button>
+        <div class="faq-answer"><p>We respond to all inquiries within one business day. For urgent matters, please call our office directly and we'll connect you with a specialist immediately.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is the initial consultation really free? <span class="faq-chevron">+</span></button>
+        <div class="faq-answer"><p>Yes — absolutely. Our initial consultation is completely free and carries no obligation. We use this time to understand your situation and explain the best path forward before you commit to anything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I speak with an attorney directly? <span class="faq-chevron">+</span></button>
+        <div class="faq-answer"><p>Yes. MigratePoint has a team of in-house immigration attorneys. Depending on your case complexity, you may be connected with an attorney from your very first conversation.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you work with clients outside the United States? <span class="faq-chevron">+</span></button>
+        <div class="faq-answer"><p>Absolutely. Many of our clients are based abroad when they begin the process. We work with clients from over 90 countries and conduct all consultations virtually when needed.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What information should I have ready before contacting you? <span class="faq-chevron">+</span></button>
+        <div class="faq-answer"><p>It helps to have your country of citizenship, current visa status (if applicable), your immigration goal (work, family, study, etc.), and any prior immigration history. But don't worry — we can guide you even if you're starting from scratch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <h2>Your journey starts with one message</h2>
+  <p>Thousands of families and companies trust MigratePoint. Let us guide you too.</p>
+  <div class="cta-band-btns">
+    <a href="#contact-form" class="btn-primary light">Send a Message</a>
+    <a href="about.html" class="btn-secondary white">Learn About Us</a>
+  </div>
+</section>
+
+<!-- SUCCESS POPUP MODAL -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-tick">
+      <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3>Thank you for applying!</h3>
+    <p>We will get back to you soon!! 🎉<br>Our immigration specialists will reach out to you within one business day.</p>
+    <button class="success-close-btn" id="successCloseBtn">Got it!</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
+
+<script src="../js/nav-dropdown.js"></script>
+<script src="../js/components.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  // Close popup handlers
+  const successOverlay = document.getElementById('successOverlay');
+  const successCloseBtn = document.getElementById('successCloseBtn');
+
+  if (successCloseBtn) {
+    successCloseBtn.addEventListener('click', () => {
+      successOverlay.classList.remove('active');
+    });
+  }
+  if (successOverlay) {
+    successOverlay.addEventListener('click', (e) => {
+      if (e.target === successOverlay) successOverlay.classList.remove('active');
+    });
+  }
+</script>
+</body>
+</html>
